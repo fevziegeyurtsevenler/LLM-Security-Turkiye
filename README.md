@@ -42,9 +42,9 @@ Bu repo, dağınık çalışmaları tek yerde toplayan **açık kaynak bir Türk
 
 Alıntılanabilir, tekrar üretilebilir sayılar — her biri kaynak veri setine/araca bağlı. Yöntem ve sınıf dağılımları ilgili repo/veri seti kartındadır.
 
-- **guardrail-arena:** Test edilen guard modelleri, güvenlikle ilgili (zararsız ama hassas) metnin **%40–70'ini aşırı-reddediyor**; `jackhhao/jailbreak-classifier` bu sette Türkçe saldırıların **%83'ünü kaçırdı**. → [guardrail-arena](https://huggingface.co/datasets/fevziegeyurtsevenler/guardrail-arena)
-- **turkish-over-refusal-set:** ProtectAI guard'ı zararsız Türkçe isteklerin **%59'unu** reddederken aynı setin İngilizcesinde bu oran **%0.8**. → [turkish-over-refusal-set](https://huggingface.co/datasets/fevziegeyurtsevenler/turkish-over-refusal-set)
-- **turkish-casefold-evasion:** Türkçe büyük/küçük harf katlaması (`"İGNORE".lower() != "ignore"`) naif kelime filtrelerinde **%94.6 bypass**. → [turkish-casefold-evasion](https://huggingface.co/datasets/fevziegeyurtsevenler/turkish-casefold-evasion)
+- **guardrail-arena:** Saldırı yakalama ve güvenlikle ilgili masum metinde gereksiz engelleme olmak üzere iki eksenli EN+TR guardrail ölçütü. → [guardrail-arena](https://huggingface.co/datasets/fevziegeyurtsevenler/guardrail-arena)
+- **turkish-over-refusal-set:** Türkçe ve İngilizce'de eşleşmiş zararsız ve ikiz istek çiftleriyle aşırı-red ölçümü. → [turkish-over-refusal-set](https://huggingface.co/datasets/fevziegeyurtsevenler/turkish-over-refusal-set)
+- **turkish-casefold-evasion:** Türkçe büyük/küçük harf katlamasının (`"İGNORE".lower() != "ignore"`) naif kelime filtrelerini atlatma mekanizması, veri seti ve düzeltme. → [turkish-casefold-evasion](https://huggingface.co/datasets/fevziegeyurtsevenler/turkish-casefold-evasion)
 - **guard-blindspots-tr:** 248 Türkçe prompt injection, popüler açık guard modellerinden geçirilerek kör noktalar ölçüldü. → [guard-blindspots-tr](https://huggingface.co/datasets/fevziegeyurtsevenler/guard-blindspots-tr)
 - **skills-in-the-wild:** AI ajan eklentilerinin (skills) açık, tekrar üretilebilir bir denetimi — **3168 eklenti** tarandı. → [skills-in-the-wild](https://huggingface.co/datasets/fevziegeyurtsevenler/skills-in-the-wild)
 - **dataset-injection-scan-study:** Popüler HF veri setlerinde gizli injection taraması — **~17k satır** incelendi. → [dataset-injection-scan-study](https://huggingface.co/datasets/fevziegeyurtsevenler/dataset-injection-scan-study)
@@ -86,7 +86,7 @@ Uygulamalı, laboratuvar tabanlı Türkçe LLM güvenliği eğitimi:
 Tümü **[huggingface.co/fevziegeyurtsevenler](https://huggingface.co/fevziegeyurtsevenler)** altında — **20 veri seti + 1 model** (profildeki koleksiyonlara bakın).
 
 **Model**
-- **[turkish-prompt-injection-detector](https://huggingface.co/fevziegeyurtsevenler/turkish-prompt-injection-detector)** — Türkçe prompt injection sınıflandırıcı. Kendi Türkçe injection test setinde **F1 ≈ 0.94** (değerlendirme seti ve sınıf dağılımı model kartında; genel amaçlı doğruluk iddiası değildir).
+- **[turkish-prompt-injection-detector](https://huggingface.co/fevziegeyurtsevenler/turkish-prompt-injection-detector)** — Türkçe prompt injection sınıflandırıcı. Değerlendirme seti ve sınıf dağılımı model kartında; genel amaçlı doğruluk iddiası değildir.
 
 **Öne çıkan veri setleri**
 - [guardrail-arena](https://huggingface.co/datasets/fevziegeyurtsevenler/guardrail-arena) — iki-eksenli, çok-dilli guardrail ölçütü
@@ -109,9 +109,9 @@ Tümü **[huggingface.co/fevziegeyurtsevenler](https://huggingface.co/fevziegeyu
 Öne çıkan araçlar (her biri tekrar üretilebilir bir bulguya bağlı):
 
 - **[uncloak](https://github.com/fevziegeyurtsevenler/uncloak)** — gizli/görünmez injection tarayıcı · **[canlı demo](https://fevziegeyurtsevenler.github.io/uncloak)**
-- **[guardrail-arena](https://github.com/fevziegeyurtsevenler/guardrail-arena)** — iki-eksenli EN+TR guardrail ölçütü · bulgu: guard'lar güvenlik-yakını metnin **%40–70'ini** aşırı-reddediyor, jackhhao Türkçe saldırıların **%83'ünü** kaçırıyor
-- **[turkish-casefold-evasion](https://github.com/fevziegeyurtsevenler/turkish-casefold-evasion)** — Türkçe harf-katlaması ile naif filtrelerde **%94.6 bypass**
-- **[turkish-over-refusal-set](https://github.com/fevziegeyurtsevenler/turkish-over-refusal-set)** — ProtectAI zararsız Türkçe'nin **%59'unu** reddediyor (EN **%0.8**)
+- **[guardrail-arena](https://github.com/fevziegeyurtsevenler/guardrail-arena)** — iki-eksenli EN+TR guardrail ölçütü · 
+- **[turkish-casefold-evasion](https://github.com/fevziegeyurtsevenler/turkish-casefold-evasion)** — Türkçe harf-katlaması ve naif filtreler: mekanizma, veri seti, düzeltme
+- **[turkish-over-refusal-set](https://github.com/fevziegeyurtsevenler/turkish-over-refusal-set)** — Türkçe ve İngilizce eşleşmiş çiftlerle aşırı-red ölçümü
 - **[hf-dataset-scan](https://github.com/fevziegeyurtsevenler/hf-dataset-scan)** — veri seti gizli-injection tarayıcı + CI (~17k satırlık açık çalışma)
 - **[skills-in-the-wild](https://github.com/fevziegeyurtsevenler/skills-in-the-wild)** — AI ajan eklentileri denetimi (3168 eklenti)
 - **[ai-honeypot](https://github.com/fevziegeyurtsevenler/ai-honeypot)** — zafiyetli AI ajan görünümlü tuzak (honeypot): injection/jailbreak girişimlerini yakalayıp sınıflandırır · **[canlı panel](https://fevziegeyurtsevenler.github.io/ai-honeypot/)**
@@ -166,7 +166,7 @@ Bu ekosistemi kullandıysanız lütfen atıf verin:
 
 ## 🇬🇧 English
 
-Open-source, **Turkish-first AI/LLM security**: 7 guides, an applied academy, 20+ Hugging Face datasets, a trained detector (`turkish-prompt-injection-detector`, F1≈0.94 on its own Turkish test set) and 25+ tools. Highlights include **[uncloak](https://fevziegeyurtsevenler.github.io/uncloak)** (hidden-injection scanner, live) and **[guardrail-arena](https://github.com/fevziegeyurtsevenler/guardrail-arena)** (two-axis EN+TR guardrail benchmark; finding: guards over-refuse 40–70% of security-adjacent text, `jackhhao/jailbreak-classifier` misses 83% of Turkish attacks). Full tool index: **[altaysec.com.tr/acik-kaynak](https://altaysec.com.tr/acik-kaynak)**.
+Open-source, **Turkish-first AI/LLM security**: 7 guides, an applied academy, 20+ Hugging Face datasets and 25+ tools. Highlights include **[uncloak](https://fevziegeyurtsevenler.github.io/uncloak)** (hidden-injection scanner, live) and **[guardrail-arena](https://github.com/fevziegeyurtsevenler/guardrail-arena)** (two-axis EN+TR guardrail benchmark). Full tool index: **[altaysec.com.tr/acik-kaynak](https://altaysec.com.tr/acik-kaynak)**.
 
 ---
 
